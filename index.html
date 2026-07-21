@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Next Level Devil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Creepster&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <div id="stage">
+    <canvas id="game"></canvas>
+    <div id="flash"></div>
+    <div id="taunt"></div>
+
+    <div id="hud" class="hidden">
+      <div class="hud-chip">LEVEL <b id="hudLevel">1</b> — <span id="hudLevelName">—</span></div>
+      <div class="hud-right">
+        <div class="hud-chip">DEATHS <b id="hudDeaths">0</b></div>
+        <div class="icon-btn" id="muteBtn">🔊</div>
+        <div class="icon-btn" id="pauseBtn">❚❚</div>
+      </div>
+    </div>
+
+    <div class="mobile-jump hidden" id="jumpBtn">▲</div>
+
+    <div id="ui">
+      <!-- TITLE -->
+      <div class="screen" id="screen-title">
+        <svg class="devil-icon" viewBox="0 0 64 64" fill="none">
+          <path d="M14 20 L24 8 L28 22" stroke="#e8342a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M50 20 L40 8 L36 22" stroke="#e8342a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <ellipse cx="32" cy="34" rx="18" ry="16" fill="#210810" stroke="#8f1f1a" stroke-width="2"/>
+          <circle cx="25" cy="32" r="3.4" fill="#ffd166"/>
+          <circle cx="39" cy="32" r="3.4" fill="#ffd166"/>
+          <path d="M24 42 Q32 48 40 42" stroke="#e8342a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        </svg>
+        <h1 class="devil-title">NEXT LEVEL<br><span>DEVIL</span></h1>
+        <div class="tagline">trust nothing beneath your feet</div>
+        <div>
+          <button class="btn primary" id="btnPlay">Play</button>
+          <button class="btn" id="btnLevels">Select Level</button>
+        </div>
+        <div class="credit">Developed by <b>Yogzz</b></div>
+      </div>
+
+      <!-- LEVEL SELECT -->
+      <div class="screen hidden" id="screen-levels">
+        <h1 class="devil-title" style="font-size:28px;">CHOOSE YOUR<br>SUFFERING</h1>
+        <div class="row" id="levelRow" style="margin-top:18px;"></div>
+        <button class="btn ghost" id="btnBackFromLevels" style="margin-top:22px;">Back</button>
+      </div>
+
+      <!-- LEVEL INTRO -->
+      <div class="screen hidden" id="screen-intro">
+        <div class="tagline" id="introEyebrow">LEVEL 1</div>
+        <h1 class="devil-title" id="introName" style="font-size:36px;">—</h1>
+        <p class="msg" id="introHint">—</p>
+        <button class="btn primary" id="btnStartLevel">Enter</button>
+      </div>
+
+      <!-- PAUSE -->
+      <div class="screen hidden" id="screen-pause">
+        <h1 class="devil-title" style="font-size:32px;">PAUSED</h1>
+        <div>
+          <button class="btn primary" id="btnResume">Resume</button><br>
+          <button class="btn" id="btnRestartLevel">Restart Level</button><br>
+          <button class="btn ghost" id="btnPauseMenu">Main Menu</button>
+        </div>
+      </div>
+
+      <!-- LEVEL COMPLETE -->
+      <div class="screen hidden" id="screen-complete">
+        <div class="tagline" style="color:var(--safe);">DOOR OPENED</div>
+        <h1 class="devil-title" style="color:var(--safe);text-shadow:0 0 14px rgba(201,255,77,0.5),0 4px 0 #2a3a0d;">LEVEL CLEARED</h1>
+        <div class="stat-line">Deaths this level: <b id="completeDeaths">0</b></div>
+        <div>
+          <button class="btn primary" id="btnNextLevel">Next Level</button><br>
+          <button class="btn ghost" id="btnCompleteMenu">Main Menu</button>
+        </div>
+      </div>
+
+      <!-- VICTORY -->
+      <div class="screen hidden" id="screen-victory">
+        <div class="tagline" style="color:var(--gold);">THE GATES OPEN</div>
+        <h1 class="devil-title" style="color:var(--gold);text-shadow:0 0 20px rgba(232,179,74,0.6),0 4px 0 #4a2e0a;">YOU ESCAPED<br>HELL</h1>
+        <div class="stat-line">Total deaths: <b id="victoryDeaths">0</b> — the devil is unimpressed either way.</div>
+        <button class="btn primary" id="btnPlayAgain">Play Again</button>
+        <div class="credit">Developed by <b>Yogzz</b></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
